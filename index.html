@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DI Checklist</title>
+<meta name="description" content="Section faults daily inspection checklist">
+<meta name="theme-color" content="#0b3d91">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="apple-mobile-web-app-title" content="DI Checklist">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self' https://script.google.com https://script.googleusercontent.com; font-src 'self'; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'; object-src 'none'">
+<meta name="referrer" content="no-referrer">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+
+<section id="login">
+  <div class="lbox">
+    <span class="plate">DI</span>
+    <h1 id="lTitle">Sign in</h1>
+    <p id="lSub">Section faults daily inspection</p>
+    <div class="secs" id="lSecs" aria-hidden="true"></div>
+
+    <form id="fLogin" class="form" autocomplete="on">
+      <label>Username<input id="lUser" name="username" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label>Password<input id="lPass" name="password" type="password" autocomplete="current-password" required></label>
+      <button class="btn" type="submit" id="lGo">Sign in</button>
+    </form>
+
+    <form id="fSetup" class="form" hidden>
+      <label>Setup code (from the spreadsheet: DI Checklist → Show setup code)<input id="sCode" autocomplete="off" autocapitalize="none" spellcheck="false" required></label>
+      <label>Your full name<input id="sName" autocomplete="name" required></label>
+      <label>Username<input id="sUser" autocomplete="username" autocapitalize="none" spellcheck="false" required></label>
+      <label>Password (10+ characters, letters and numbers)<input id="sPass" type="password" autocomplete="new-password" required></label>
+      <label>Repeat password<input id="sPass2" type="password" autocomplete="new-password" required></label>
+      <button class="btn" type="submit">Create Administrator</button>
+    </form>
+
+    <form id="fChange" class="form" hidden>
+      <label>Current (temporary) password<input id="cOld" type="password" autocomplete="current-password" required></label>
+      <label>New password (10+ characters, letters and numbers)<input id="cNew" type="password" autocomplete="new-password" required></label>
+      <label>Repeat new password<input id="cNew2" type="password" autocomplete="new-password" required></label>
+      <button class="btn" type="submit">Change password</button>
+    </form>
+
+    <div class="msg" id="lMsg" role="status"></div>
+    <div class="netline"><span class="dot" id="lDot"></span><span id="lNet">Checking connection…</span></div>
+
+    <details>
+      <summary>Install on your phone</summary>
+      <p><b>iPhone / iPad (Safari):</b> tap Share, then “Add to Home Screen”.<br><b>Android (Chrome):</b> tap ⋮, then “Install app” or “Add to Home screen”.<br>Sign in once while online; after that the app also opens offline.</p>
+      <button class="ghost" type="button" id="lWipe">Remove saved data from this device…</button>
+    </details>
+  </div>
+</section>
+
+<div id="app" hidden>
+  <header class="top"><div class="wrap">
+    <div style="display:flex;gap:12px;align-items:center"><span class="plate">DI</span><h1>Section faults checklist</h1></div>
+    <div class="who"><button class="pill" id="syncPill" type="button"><span class="dot" id="syncDot"></span><span id="syncTxt"></span></button><span id="whoName"></span><span class="role" id="whoRole"></span></div>
+  </div></header>
+  <nav class="tabs" aria-label="Main"><div class="wrap" id="tabs"></div></nav>
+  <div id="banner" hidden><div class="wrap"><span id="bannerTxt"></span><button class="ghost sm" type="button" id="bannerBtn">Sign in</button></div></div>
+  <main class="wrap" id="view"></main>
+</div>
+
+<dialog id="dlg"><div class="dh"><h2 id="dlgT"></h2><button class="ghost sm" style="color:#f4f3ef;border-color:#555" type="button" id="dlgX">Close</button></div><div class="db" id="dlgB"></div></dialog>
+<div id="toast" role="status" hidden></div>
+<div id="print"></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
